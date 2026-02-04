@@ -1,0 +1,166 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  background-color: #991988;
+}
+.card {
+  background-color: #feebfa;
+  margin: 30px 120px 0px 120px;
+  /* margin-top: 30px; */
+  border-radius: 30px;
+}
+.Em {
+    width: 100%;
+    /* background-color: purple; */
+    height: 100px;
+    color: rgb(5, 5, 5);
+    text-align: center;
+    padding-top: 15px;
+    /* border-radius: 70px; */
+}
+.Em h1 {
+  font-size: 50px;
+}
+
+.container{
+    margin: 0px 150px;
+}
+
+.toop {
+  text-align: center;
+  font-size: 25px;
+  margin-top: 15px;
+}
+
+.personal-info {
+  margin-top: 15px;
+
+}
+.personal-info hr{
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.form-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field label{
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.field input {
+  border-radius: 20px;
+  padding: 20px 50px;
+}
+
+.phone-field {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.phone-field label{
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.phone-field input {
+  border-radius: 20px;
+  padding: 20px 50px;
+}
+
+
+.form-container-level {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-bottom: 40px;
+}
+
+
+.form-container-submit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-bottom: 40px;
+}
+
+.field-button {
+  border-radius: 20px;
+  padding: 20px 280px;
+  font-size: 20px;
+  background-color: #d896ff;
+}
+
+
+.clear-but {
+  border-radius: 20px;
+  padding: 10px 100px;
+  font-size: 20px;
+  background-color: #d896ff;
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 400px) {
+  /* 1. Reduce the massive card margins */
+  .card {
+    margin: 20px 15px;
+    border-radius: 20px;
+  }
+
+  /* 2. Fix the inner container spacing */
+  .container {
+    margin: 0 20px;
+  }
+
+  /* 3. Change side-by-side fields to a vertical stack */
+  .form-container, 
+  .form-container-level, 
+  .form-container-submit {
+    flex-direction: column;
+    align-items: stretch; /* Makes inputs fill the width */
+    gap: 15px;           /* Adds space between stacked fields */
+  }
+
+  /* 4. Adjust the Heading size */
+  .Em h1 {
+    font-size: 28px;
+  }
+
+  .toop {
+    margin-top: 30px;
+  }
+
+  /* 5. Fix Padding on Inputs (50px side padding is too much for mobile) */
+  .field input, 
+  .phone-field input {
+    padding: 15px 20px;
+  }
+
+  /* 6. Fix Buttons to be full width or centered */
+  .field-button, 
+  .clear-but {
+    padding: 15px 0; /* Let the width be controlled by flex stretch */
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}

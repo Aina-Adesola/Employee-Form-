@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
+    <title>Document</title>
+  </head>
+  <body>
+ <div class="card">
+    <div class="Em">
+      <h1>EMPLOYEE INFORMATION FORM</h1>
+    </div>
+
+    <main class="container">
+     <p class="toop">Please Fill Out All Required fields</p>
+        <div class="personal-info">     
+                 <h1>Personal Information</h1>
+               <hr>
+               <form id="employeeForm" action="next.html">
+               <div class="form-container">
+                <div class="field">
+                <label for="first-name">First Name* </label>
+                <input type="text" placeholder="Enter Your First Name" id="first-name" 
+                minlength="3" 
+                maxlength="40"
+                required>
+                </div>
+                <div class="field">
+                <label for="middle-name">Middle Name </label>
+                <input type="text" placeholder="Enter Your Last Name" id="middle-name" 
+                minlength="3" 
+                maxlength="40">
+                </div>
+                <div class="field">
+                <label for="last-name">Last Name* </label>
+                <input type="text" placeholder="Enter Your Last Name" id="last-name"
+                 minlength="3" 
+                 maxlength="40"
+                 required>
+                </div>
+               </div>
+               
+            
+        </div>
+
+        <div class="field">
+                <label for="e-mail">Email Address* </label>
+                <input type="email" placeholder="Enter Your Email Address" id="e-mail" required>
+        </div>
+        <div class="phone-field">
+                <label for="num">Phone Number* </label>
+                <input type="tel" placeholder="Enter Your Phone Number" id="num" 
+                 minlength="11" 
+                 maxlength="14"
+                 pattern="[0-9]+"
+                 title="Please enter only numbers."
+                 required>
+        </div>
+            <div class="field">
+                <label for="first-name">Employee ID* </label>
+                <input type="text" placeholder="Enter Your Employee ID" id="first-name" required>
+            </div>
+
+            <div class="form-container-level">
+                <div class="field">
+                <label for="first-name">Department* </label>
+                <input type="text" placeholder="Enter Your Department" id="first-name" required>
+                </div>
+                <div class="field">
+                <label for="last-name">Position* </label>
+                <input type="text" placeholder="Enter Your Position" id="last-name" required>
+                </div>
+                  <div class="field">
+                   <label for="birth-day">Birth Day* </label>
+                   <input type="date" id="birth-day" required>
+                   <p id="age-message" style="font-weight: bold;"></p>
+                  </div>
+               </div>
+
+
+               
+    
+    <div class="form-container-submit">
+        <div>
+            <button type="submit" class="field-button">Submit</button>
+        </div>
+        <div class="field">
+            <button type="reset" class="clear-but">Clear</button>
+        </div>
+    </div>
+</form>
+
+
+               
+            
+        </div>
+
+
+
+        <script>
+        const birthDayInput = document.getElementById('birth-day');
+        const display = document.getElementById('age-message');
+        const form = document.getElementById('employeeForm');
+
+        // This variable tracks if the user is old enough
+        let isAgeValid = false;
+
+        birthDayInput.addEventListener('change', function() {
+            if (!this.value) {
+                isAgeValid = false;
+                display.textContent = "";
+                return;
+            }
+
+            const birthDate = new Date(this.value);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            if (age < 18) {
+                display.textContent = "Too young to update";
+                display.style.color = "red";
+                isAgeValid = false;
+            } else if (age >= 65) {
+                display.textContent = "Shouldn't you be preparing to retire?";
+                display.style.color = "blue";
+                isAgeValid = true; // Still valid to submit, just a funny message
+            } else {
+                display.textContent = ""; 
+                isAgeValid = true;
+            }
+        });
+
+        // This part stops the form if fields are missing or age is < 18
+        // Validation logic
+        form.addEventListener('submit', function(event) {
+            // 1. Check if age is valid
+            if (!isAgeValid) {
+                event.preventDefault();
+                alert("Please go back and complete the form before submitting (Age check failed).");
+                return;
+            }
+
+            // 2. Double check all other required fields
+            const requiredFields = form.querySelectorAll('[required]');
+            let allFilled = true;
+
+            requiredFields.forEach(input => {
+                if (!input.value.trim()) {
+                    allFilled = false;
+                }
+            });
+
+            if (!allFilled) {
+                event.preventDefault();
+                alert("Please go back and complete the form before submitting.");
+            }
+        });
+
+        
+    </script>
+    </main>
+ </div>
+  </body>
+</html>
